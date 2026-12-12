@@ -1,0 +1,145 @@
+import 'dart:convert';
+
+GetCitiesModel getCitiesModelFromJson(String str) => GetCitiesModel.fromJson(json.decode(str));
+
+String getCitiesModelToJson(GetCitiesModel data) => json.encode(data.toJson());
+
+class GetCitiesModel {
+  final List<Cities> data;
+  final Meta meta;
+
+  GetCitiesModel({
+    required this.data,
+    required this.meta,
+  });
+
+  factory GetCitiesModel.fromJson(Map<String, dynamic> json) => GetCitiesModel(
+    data: List<Cities>.from(json["data"].map((x) => Cities.fromJson(x))),
+    meta: Meta.fromJson(json["meta"]),
+  );
+
+  Map<String, dynamic> toJson() => {
+    "data": List<dynamic>.from(data.map((x) => x.toJson())),
+    "meta": meta.toJson(),
+  };
+}
+
+class Cities {
+  final String id;
+  final String name;
+  final String country;
+  final String region;
+  final String tagline;
+  final int population;
+  final Weather weather;
+
+  Cities({
+    required this.id,
+    required this.name,
+    required this.country,
+    required this.region,
+    required this.tagline,
+    required this.population,
+    required this.weather,
+  });
+
+  factory Cities.fromJson(Map<String, dynamic> json) => Cities(
+    id: json["id"],
+    name: json["name"],
+    country: json["country"],
+    region: json["region"],
+    tagline: json["tagline"],
+    population: json["population"],
+    weather: Weather.fromJson(json["weather"]),
+  );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "name": name,
+    "country": country,
+    "region": region,
+    "tagline": tagline,
+    "population": population,
+    "weather": weather.toJson(),
+  };
+}
+
+class Weather {
+  final double temperatureC;
+  final Condition condition;
+
+  Weather({
+    required this.temperatureC,
+    required this.condition,
+  });
+
+  factory Weather.fromJson(Map<String, dynamic> json) => Weather(
+    temperatureC: json["temperatureC"]?.toDouble(),
+    condition: Condition.fromJson(json["condition"]),
+  );
+
+  Map<String, dynamic> toJson() => {
+    "temperatureC": temperatureC,
+    "condition": condition.toJson(),
+  };
+}
+
+class Condition {
+  final String code;
+  final String label;
+  final String icon;
+
+  Condition({
+    required this.code,
+    required this.label,
+    required this.icon,
+  });
+
+  factory Condition.fromJson(Map<String, dynamic> json) => Condition(
+    code: json["code"],
+    label: json["label"],
+    icon: json["icon"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "code": code,
+    "label": label,
+    "icon": icon,
+  };
+}
+
+class Meta {
+  final int page;
+  final int limit;
+  final int total;
+  final int totalPages;
+  final bool hasNext;
+  final bool hasPrev;
+
+  Meta({
+    required this.page,
+    required this.limit,
+    required this.total,
+    required this.totalPages,
+    required this.hasNext,
+    required this.hasPrev,
+  });
+
+  factory Meta.fromJson(Map<String, dynamic> json) => Meta(
+    page: json["page"],
+    limit: json["limit"],
+    total: json["total"],
+    totalPages: json["totalPages"],
+    hasNext: json["hasNext"],
+    hasPrev: json["hasPrev"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "page": page,
+    "limit": limit,
+    "total": total,
+    "totalPages": totalPages,
+    "hasNext": hasNext,
+    "hasPrev": hasPrev,
+  };
+}
